@@ -73,7 +73,7 @@ footer { background: var(--paper); color: #5a4c39; text-align: center; font-size
 
 @media (max-width: 800px) {
   .night { height: 100vh; height: min(100svh, 900px); }
-  .art { height: 66%; object-position: 18% center; -webkit-mask-image: linear-gradient(#000 72%, transparent); mask-image: linear-gradient(#000 72%, transparent); }
+  .art { height: 66%; object-position: 31% center; -webkit-mask-image: linear-gradient(#000 72%, transparent); mask-image: linear-gradient(#000 72%, transparent); }
   .title { top: auto; bottom: 3rem; left: 6vw; right: 6vw; width: auto; transform: none; }
   h1 { font-size: clamp(2.4rem, 14vw, 5rem); }
   .kind { font-size: 1.1rem; }

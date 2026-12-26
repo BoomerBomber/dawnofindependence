@@ -30,7 +30,7 @@
 
 <script>
 const film = document.querySelector("video[data-film]");
-const still = matchMedia("(prefers-reduced-motion: reduce), (max-width: 800px)").matches;
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 if (!still && !navigator.connection?.saveData) {
   film.src = film.dataset.film;
   film.play().catch(() => {});
