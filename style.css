@@ -84,3 +84,8 @@ footer { background: var(--paper); color: #5a4c39; text-align: center; font-size
   .sides, .progress { grid-template-columns: 1fr; gap: 1.5rem; }
   .side { padding: 1.5rem; }
 }
+
+/* Opening screen only, until the rest is finalized (full page: full-page-index.html) */
+.solo { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; }
+.solo .night { flex: none; }
+.solo .night::before { content: ""; position: absolute; inset: 0 0 auto; height: 8%; z-index: 1; background: linear-gradient(var(--night), transparent); pointer-events: none; }
