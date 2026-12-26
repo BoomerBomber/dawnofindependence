@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dawn of Independence, a Revolutionary War strategy game</title>
+<meta name="description" content="A Revolutionary War real-time strategy game for PC, in development. Raise your army, hold your town, win your independence.">
+<meta property="og:title" content="Dawn of Independence">
+<meta property="og:description" content="A Revolutionary War strategy game for PC. In development.">
+<meta property="og:image" content="https://boomerbomber.github.io/dawnofindependence/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://boomerbomber.github.io/dawnofindependence/">
+<meta property="og:url" content="https://boomerbomber.github.io/dawnofindependence/">
+<meta name="theme-color" content="#070a11">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital@0;1&family=IM+Fell+English:ital@1&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="night">
+  <video class="art" data-film="opening-loop.mp4" poster="opening-still.jpg" muted loop playsinline preload="none" aria-label="A colonial soldier in profile, smoke curling from his musket"></video>
+  <div class="title">
+    <h1><span class="over">Dawn of</span> <span class="name">Independence</span></h1>
+    <p class="kind">A Revolutionary War strategy game for PC</p>
+    <p class="status">In development</p>
+    <a class="follow" href="https://x.com/PlayDOIgame" target="_blank" rel="noopener">Follow @PlayDOIgame</a>
+  </div>
+</header>
+
+<div class="daybreak" aria-hidden="true"></div>
+
+<main class="broadside">
+  <article>
+    <p class="hail">To all who would be free</p>
+    <ol>
+      <li>
+        <h2>Raise your army.</h2>
+        <p>Farmers, tradesmen and neighbors, called to the field. Make soldiers of them.</p>
+      </li>
+      <li>
+        <h2>Hold your town.</h2>
+        <p>The houses at your back are the reason you fight. Do not give them up.</p>
+      </li>
+      <li>
+        <h2>Win your independence.</h2>
+        <p>Inspired by the war of 1775, and told as a story of our own.</p>
+      </li>
+    </ol>
+  </article>
+
+  <section aria-labelledby="story">
+    <h2 class="head" id="story">The story</h2>
+    <div class="prose">
+      <p class="lead">It begins with a town, a few companies of farmers and tradesmen, and an empire that means to keep them.</p>
+      <p>Dawn of Independence is inspired by the Revolutionary War. It keeps the muskets, the river fords, the horse-drawn guns and the stubbornness of it, and tells a story of its own, with a little legend where the legend could have happened.</p>
+      <p>It is a real-time strategy game for PC. You raise a base around your town center, haul iron to pay for it, train your army and take it into the field.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="sides">
+    <h2 class="head" id="sides">The two sides</h2>
+    <div class="sides">
+      <div class="side blue">
+        <h3>The Continental Army</h3>
+        <p class="stage">In the game now</p>
+        <dl>
+          <dt>On foot</dt>
+          <dd>Line infantry, militia riflemen, snipers, artificers, the color guard, the Culper and the Ghost</dd>
+          <dt>Guns</dt>
+          <dd>The field gun pushed by its crew, the howitzer and the horse-drawn siege gun</dd>
+          <dt>Air and water</dt>
+          <dd>The war balloon and the frigate USS Columbus</dd>
+        </dl>
+      </div>
+      <div class="side red">
+        <h3>The Crown</h3>
+        <p class="stage">Early in the making</p>
+        <p>The redcoats already stand against you, though much of what they field is still borrowed from the other side. An army of their own is being built.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="progress">
+    <h2 class="head" id="progress">In development</h2>
+    <div class="progress">
+      <div>
+        <h3>Playable in our own builds</h3>
+        <ul>
+          <li>Defending your base against redcoat raids</li>
+          <li>Base building around a town center</li>
+          <li>Iron ore, hauled by cart under escort</li>
+          <li>Veteran ranks your men earn in the fighting</li>
+          <li>Cannonballs that skip, shells that lob and burst</li>
+          <li>Bridges that can be brought down</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Planned, and may change</h3>
+        <ul>
+          <li>A campaign of missions</li>
+          <li>A computer opponent that builds and fights</li>
+          <li>The Crown's own army</li>
+          <li>Cavalry</li>
+        </ul>
+      </div>
+    </div>
+    <p class="note">There is no release date yet, and nothing is for sale. The game is still changing from week to week.</p>
+  </section>
+
+  <section class="follow-on" aria-labelledby="news">
+    <h2 class="head" id="news">Follow the making of it</h2>
+    <p><a class="follow" href="https://x.com/PlayDOIgame" target="_blank" rel="noopener">Follow @PlayDOIgame</a></p>
+  </section>
+</main>
+
+<footer>© 2026 Dawn of Independence</footer>
+
+<script>
+const film = document.querySelector("video[data-film]");
+const still = matchMedia("(prefers-reduced-motion: reduce), (max-width: 800px)").matches;
+if (!still && !navigator.connection?.saveData) {
+  film.src = film.dataset.film;
+  film.play().catch(() => {});
+}
+</script>
+</body>
+</html>
