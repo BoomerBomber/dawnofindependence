@@ -16,8 +16,10 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital@0;1&family=IM+Fell+English:ital@1&display=swap">
 <link rel="stylesheet" href="style.css">
 <style>
-.sound { position: fixed; right: 1rem; top: 1rem; z-index: 2; padding: .5rem 1rem; background: rgba(7,10,17,.7); color: var(--ivory); border: 1px solid var(--brass); font: inherit; font-size: .95rem; cursor: pointer; }
-.sound:hover, .sound[aria-pressed="true"] { background: var(--wax); }
+.sound { position: fixed; right: 1rem; top: 1rem; z-index: 2; width: 2.9rem; height: 2.9rem; display: grid; place-items: center; background: rgba(7,10,17,.7); color: var(--ivory); border: 1px solid var(--brass); font: inherit; font-size: .95rem; cursor: pointer; }
+.sound:hover { background: var(--wax); }
+.sound svg { width: 1.6rem; height: 1.6rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.sound[aria-pressed="true"] .slash, .sound[aria-pressed="false"] .waves { display: none; }
 .sound:focus-visible { outline: 3px solid var(--brass); outline-offset: 4px; }
 @media (hover: none) { body.solo { cursor: pointer; } } /* lets iPhones register a tap anywhere */
 </style>
@@ -42,12 +44,18 @@ if (!still && !navigator.connection?.saveData) {
   film.play().catch(() => {});
 }
 </script>
-<button class="sound" type="button" aria-pressed="false">Sound off</button>
+<button class="sound" type="button" aria-label="Music" aria-pressed="false">
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/>
+    <path class="waves" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/>
+    <path class="slash" d="M3 3l18 18"/>
+  </svg>
+</button>
 <audio id="march" src="menu-march.mp3?v=2" loop preload="none"></audio>
 <script>
 const march = document.getElementById("march");
 const sound = document.querySelector(".sound");
-const show = () => { const on = !march.paused; sound.textContent = on ? "Sound on" : "Sound off"; sound.setAttribute("aria-pressed", on); };
+const show = () => sound.setAttribute("aria-pressed", !march.paused);
 march.addEventListener("play", show);
 march.addEventListener("pause", show);
 // The first tap or click on the page starts the music; links and the button keep their own job
@@ -60,7 +68,7 @@ const firstTap = (event) => {
 page.addEventListener("click", firstTap);
 sound.addEventListener("click", () => {
   page.removeEventListener("click", firstTap);
-  if (march.paused) march.play().catch(() => { sound.textContent = "Sound unavailable"; });
+  if (march.paused) march.play().catch(() => { sound.title = "Music unavailable"; });
   else march.pause();
 });
 </script>
