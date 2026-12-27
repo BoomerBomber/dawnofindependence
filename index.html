@@ -19,6 +19,7 @@
 .sound { position: fixed; right: 1rem; top: 1rem; z-index: 2; padding: .5rem 1rem; background: rgba(7,10,17,.7); color: var(--ivory); border: 1px solid var(--brass); font: inherit; font-size: .95rem; cursor: pointer; }
 .sound:hover, .sound[aria-pressed="true"] { background: var(--wax); }
 .sound:focus-visible { outline: 3px solid var(--brass); outline-offset: 4px; }
+@media (hover: none) { body.solo { cursor: pointer; } } /* lets iPhones register a tap anywhere */
 </style>
 </head>
 <body class="solo">
@@ -49,7 +50,16 @@ const sound = document.querySelector(".sound");
 const show = () => { const on = !march.paused; sound.textContent = on ? "Sound on" : "Sound off"; sound.setAttribute("aria-pressed", on); };
 march.addEventListener("play", show);
 march.addEventListener("pause", show);
+// The first tap or click on the page starts the music; links and the button keep their own job
+const page = document.body;
+const firstTap = (event) => {
+  if (event.target.closest("a, .sound")) return;
+  page.removeEventListener("click", firstTap);
+  march.play().catch(() => page.addEventListener("click", firstTap));
+};
+page.addEventListener("click", firstTap);
 sound.addEventListener("click", () => {
+  page.removeEventListener("click", firstTap);
   if (march.paused) march.play().catch(() => { sound.textContent = "Sound unavailable"; });
   else march.pause();
 });
